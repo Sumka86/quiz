@@ -1301,7 +1301,24 @@ const UEngine=(()=>{
 // User sees only native Wallet confirmation. Technical validation remains server-side.
 const WalletFlow=(()=>{
  const endpoint=window.PAYMENT_ENDPOINT==='__PAYMENT_ENDPOINT__'?'':(window.PAYMENT_ENDPOINT||'');
- const sdk=()=>window.Usion, uid=()=>String(sdk()?.user?.getId?.()||sdk()?.config?.userId||''), candidate=()=>!!uid()&&!uid().startsWith('guest_');
+ const sdk=()=>window.Usion, uid=()=>String(sdk()?.user?.getId?.()||sdk()?.config?.userId||window.rankHostConfig?.userId||''), candidate=()=>!!uid()&&!uid().startsWith('guest_');
+ const tokenNow=()=>sdk()?.user?.getToken?.()||sdk()?.config?.authToken||window.rankHostConfig?.authToken;
+ let ready=null,readyTask=null,probeAfter=0;
+ // Readiness is checked in the background, not as a separate step before every purchase.
+ function cached(){return ready&&ready.owner===uid()&&ready.token===tokenNow()&&ready.until>Date.now()?ready:null}
+ function warm(){
+  if(!candidate()||!endpoint||typeof sdk()?.wallet?.requestPayment!=='function'||!tokenNow())return Promise.resolve(null);
+  if(cached())return Promise.resolve(cached());
+  if(readyTask)return readyTask;
+  if(Date.now()<probeAfter)return Promise.resolve(null);
+  const owner=uid(),token=tokenNow();probeAfter=Date.now()+5000;
+  readyTask=req('config').then(r=>{
+   if(uid()!==owner||tokenNow()!==token||String(r.userId)!==owner||!Number.isSafeInteger(r.credits)||r.credits<=0||r.price!==100)throw Error('configuration');
+   ready={owner,token,credits:r.credits,until:Date.now()+60000};return ready;
+  }).catch(e=>{ready=null;console.warn('[50 САЯ] Wallet readiness:',e.message);return null}).finally(()=>{readyTask=null});
+  return readyTask;
+ }
+
  const storageKey=(owner=uid())=>`50saya-payment-v40-${owner}`;let busy=false,working=null,lastAvailable=false;
  const read=()=>{try{return JSON.parse(localStorage.getItem(storageKey())||'null')}catch{return null}};
  const save=o=>{localStorage.setItem(storageKey(o.owner),JSON.stringify(o));if(!localStorage.getItem(storageKey(o.owner)))throw Error('storage')};
@@ -1309,14 +1326,14 @@ const WalletFlow=(()=>{
  // Do not gate the UI on network, balance, age, device storage or prior config probes.
  const available=()=>candidate();
  function updateStatus(){} // compatibility with gameplay render; no diagnostic UI
- function refresh(){const now=available();if(now===lastAvailable)return;lastAvailable=now;if(active&&mode==='quick'&&!revealed)draw();else if(active&&mode==='quick'&&revealed)$('retryBox').hidden=!canRetry()}
+ function refresh(){if(!busy)warm();const now=available();if(now===lastAvailable)return;lastAvailable=now;if(active&&mode==='quick'&&!revealed)draw();else if(active&&mode==='quick'&&revealed)$('retryBox').hidden=!canRetry()}
  function message(t,retry=false){$('payMessage').textContent=t;$('payAgain').hidden=!retry;$('payLater').hidden=false;if(!$('payDialog').open)$('payDialog').showModal()}
  function close(){if($('payDialog').open)$('payDialog').close();busy=false;working=null;$('game').inert=false;$('rankNav').disabled=false}
  let toastTimer;
  function paymentNotice(text){const el=$('paymentNotice');clearTimeout(toastTimer);el.textContent=text;el.hidden=false;toastTimer=setTimeout(()=>{el.hidden=true;el.textContent=''},4000)}
  function errorText(e){return ({auth:'Дахин нэвтэрнэ үү.',guest:'Нэвтэрч төлбөрөө төлнө үү.',wallet:'Хэтэвч түр боломжгүй.',storage:'Төлбөр түр боломжгүй.'})[e.message]||'Төлбөр түр боломжгүй. Дахин оролдоно уу.'}
 
- async function req(step,o={}){for(let attempt=0;attempt<2;attempt++){const token=sdk()?.user?.getToken?.()||sdk()?.config?.authToken;if(!token){if(!attempt){await new Promise(r=>setTimeout(r,700));continue}throw Error('auth')}const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);let r;try{r=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({step,token,...o}),signal:controller.signal});}finally{clearTimeout(timeout)}if(r.status===401&&!attempt){await new Promise(r=>setTimeout(r,700));continue}let d=await r.json();if(!r.ok||!d.ok)throw Error(d.code||'network');return d}throw Error('auth')}
+ async function req(step,o={}){for(let attempt=0;attempt<2;attempt++){const token=tokenNow();if(!token){if(!attempt){await new Promise(r=>setTimeout(r,700));continue}throw Error('auth')}const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);let r;try{r=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({step,token,...o}),signal:controller.signal});}finally{clearTimeout(timeout)}if(r.status===401&&!attempt){await new Promise(r=>setTimeout(r,700));continue}let d=await r.json();if(!r.ok||!d.ok)throw Error(d.code||'network');return d}throw Error('auth')}
  function snapshot(){return {questionCount:TOTAL_QUESTIONS,timeUsed,roundExtra,campaignStage,round,balance,checkpoint,swaps,retries,helps,passed,answered,cat,sessionDate,fiftyUsed,hintUsed,used:[...used],usedCats:[...usedCats]}}
  function deliver(o){const s=o.snapshot;stop();mode='quick';age='all';campaignStage=s.campaignStage;runAccount=Journey.account();cat=s.cat;round=s.round;balance=o.action==='retry'?s.checkpoint:s.balance;checkpoint=s.checkpoint;swaps=s.swaps+(o.action==='swap'?1:0);retries=s.retries+(o.action==='retry'?1:0);helps=s.helps;passed=s.passed;answered=s.answered;sessionDate=s.sessionDate;fiftyUsed=s.fiftyUsed;hintUsed=s.hintUsed;timeUsed=!!s.timeUsed;used=new Set(s.used);usedCats=new Set(s.usedCats);used.add(o.q.id);usedCats.add(o.q.cat);random=Math.random;active=true;show('game');openRound(o.q);clear(o.owner);close()}
  function resumeClock(left){if(active&&!revealed&&mode==='quick'){pausedMs=null;deadline=Date.now()+Math.max(0,left);checkTime();if(!revealed)clock=setInterval(checkTime,100);draw()}}
@@ -1328,18 +1345,21 @@ const WalletFlow=(()=>{
    const plan=JSON.stringify({snapshot:o.snapshot,q:o.q});const fields={intent:o.intent,action:o.action,plan};
    if(!o.receipt){
     if(typeof sdk()?.wallet?.requestPayment!=='function')throw Error('wallet');
-    // A single authenticated prepare obtains the authoritative price and records intent.
-    const pre=await req('prepare',fields);
-    if(!Number.isSafeInteger(pre.credits)||pre.credits<=0||(o.credits&&pre.credits!==o.credits))throw Error('price');
-    if(uid()!==o.owner)throw Error('auth');o.credits=pre.credits;
+    // On a warm connection, call the native wallet directly from the user's click.
+    // Old pending purchases keep their existing amount/intent and never charge twice.
+    if(!o.requested){
+     const pre=cached()||await warm();
+     if(!pre)throw Error('configuration');
+     if(uid()!==o.owner)throw Error('auth');o.credits=pre.credits;
+    }else if(!Number.isSafeInteger(o.credits)||o.credits<=0)throw Error('price');
     const wasRequested=!!o.requested;o.requested=true;try{save(o)}catch{o.requested=wasRequested;throw Error('storage')}
     // Native host shows the only paid confirmation. Stable key recovers the same receipt.
-    let r;try{r=await sdk().wallet.requestPayment(o.credits,o.action==='swap'?'50 сая — асуулт солих':'50 сая — үеэс үргэлжлүүлэх',{idempotencyKey:o.intent})}catch(e){clear(o.owner);close();resumeClock(o.left);return}
+    let r;try{r=await sdk().wallet.requestPayment(o.credits,o.action==='swap'?'50 сая — асуулт солих':'50 сая — үеэс үргэлжлүүлэх',{idempotencyKey:o.intent})}catch(e){clear(o.owner);close();resumeClock(o.left);paymentNotice('Төлбөр хийгдээгүй.');return}
     if(r?.success===false){clear(o.owner);close();resumeClock(o.left);return}
     if(typeof r?.receiptToken!=='string'||!r.receiptToken)throw Error('pending');
     o.receipt=r.receiptToken;save(o);
    }
-   if(uid()!==o.owner)throw Error('auth');await req('complete',{...fields,receipt:o.receipt});
+   if(uid()!==o.owner)throw Error('auth');await req(o.direct?'direct':'complete',{...fields,receipt:o.receipt,credits:o.credits});
    if(uid()!==o.owner)throw Error('auth');deliver(o);try{Promise.resolve(sdk()?.wallet?.getBalance?.({fresh:true})).catch(()=>{})}catch{}
   }catch(e){
    if(e.message==='refunded'){clear(o.owner);close();resumeClock(o.left);notify('Төлбөр буцаагдсан.');return}
@@ -1352,12 +1372,12 @@ const WalletFlow=(()=>{
   if(busy||working)return;if(!available()){resumeClock(left);paymentNotice('Нэвтэрч төлбөрөө төлнө үү.');return}
   if(read()){resume();return}const q=selectQuestion();if(!q){resumeClock(left);return}
   const intent=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
-  const o={intent,owner:uid(),action,left,credits:0,q,snapshot:snapshot()};process(o)
+  const o={intent,owner:uid(),action,left,credits:0,direct:true,q,snapshot:snapshot()};process(o)
  }
  function resume(){const o=read();if(o&&candidate()){if(o.requested===undefined&&o.credits>0)o.requested=true;if(o.snapshot?.questionCount!==TOTAL_QUESTIONS){message('Өмнөх тоглолтын төлбөр хүлээгдэж байна.');return}RoomGame.leave();stop();active=false;process(o)}}
  $('payDialog').addEventListener('cancel',e=>e.preventDefault());$('payAgain').onclick=()=>{const o=working||read();if(o)process(o)};
  $('payLater').onclick=()=>{const pending=working||read();close();if(pending){stop();active=false;show('menu')}};
- setInterval(refresh,1000);
+ setInterval(refresh,1000);queueMicrotask(warm);
  return {available,refresh,updateStatus,buy,resume,hasPending:()=>!!read(),inProgress:()=>busy||!!working};
 })();
 </script><script>'use strict';
