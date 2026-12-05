@@ -32,7 +32,7 @@ function createHandler(storeFactory=mongoStore,fetcher=(...a)=>fetch(...a)){
   res.setHeader('Access-Control-Allow-Methods','POST, GET, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Max-Age','600');
   if(req.method==='OPTIONS')return res.status(204).end();res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json; charset=utf-8');
   const out=(n,o)=>res.status(n).json(o);const fail=(n,code)=>out(n,{ok:false,code});const cfg=settings();
-  if(req.method==='GET')return out(200,{ok:true,configured:cfg.valid&&cfg.enabled,version:'6.3',ledger:!!process.env.MONGODB_URI});
+  if(req.method==='GET')return out(200,{ok:true,configured:cfg.valid&&cfg.enabled,version:'6.4',ledger:!!process.env.MONGODB_URI});
   if(req.method!=='POST')return fail(405,'method');if(!cfg.valid)return fail(503,'configuration');
   let b=req.body;if(typeof b==='string')try{b=JSON.parse(b)}catch{return fail(400,'invalid')}if(!b||typeof b!=='object')return fail(400,'invalid');
   const {step,token,receipt,intent,action,plan}=b;if(typeof token!=='string'||!token||token.length>8192)return fail(401,'auth');
