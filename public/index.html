@@ -1295,31 +1295,31 @@ const UEngine=(()=>{
  return {start,advance,input,view,rows,compare};
 })();
 </script><script>'use strict';
-// Төлбөрт зөвхөн баталгаажсан насанд хүрсэн хэрэглэгч орно. Туршилтын суутгал байхгүй.
+// Насны нэмэлт шалгуур байхгүй; Usions хостын төлбөрийн зөвшөөрөл хэвээр. Туршилтын суутгал байхгүй.
 const WalletFlow=(()=>{
  const endpoint=window.PAYMENT_ENDPOINT==='__PAYMENT_ENDPOINT__'?'':(window.PAYMENT_ENDPOINT||'');
- const sdk=()=>window.Usion, uid=()=>String(sdk()?.user?.getId?.()||sdk()?.config?.userId||''), candidate=()=>!!uid()&&!uid().startsWith('guest_')&&sdk()?.user?.isAdult?.()!==false, adult=()=>candidate()&&checkedUser===uid()&&verifiedAdult;
- const storageKey=(owner=uid())=>`50saya-payment-v40-${owner}`;let credits=0,checkedUser="",busy=false,working=null,checking=false,why="",verifiedAdult=false;
+ const sdk=()=>window.Usion, uid=()=>String(sdk()?.user?.getId?.()||sdk()?.config?.userId||''), candidate=()=>!!uid()&&!uid().startsWith('guest_');
+ const storageKey=(owner=uid())=>`50saya-payment-v40-${owner}`;let credits=0,checkedUser="",busy=false,working=null,checking=false,why="",verifiedAccount=false;
  const read=()=>{try{return JSON.parse(localStorage.getItem(storageKey())||'null')}catch{return null}};
  const save=o=>{localStorage.setItem(storageKey(o.owner),JSON.stringify(o));if(!localStorage.getItem(storageKey(o.owner)))throw Error('storage')};
  const clear=(owner=uid())=>{localStorage.removeItem(storageKey(owner));$('resumePurchase').hidden=true};
  const storageOK=()=>{try{localStorage.setItem('50saya-check','1');localStorage.removeItem('50saya-check');return true}catch{return false}};
- const available=()=>!!endpoint&&credits>0&&checkedUser===uid()&&adult()&&typeof sdk()?.wallet?.requestPayment==='function'&&storageOK();
- function status(){if(!sdk())return 'Төлбөрийг Usions дотор нээж ашиглана.';if(!uid()||uid().startsWith('guest_'))return 'Төлбөр ашиглахын тулд бүртгэлээрээ нэвтэрнэ үү.';if(!candidate())return 'Төлбөрийн эрх зөвхөн нас баталгаажсан насанд хүрэгчдэд нээлттэй.';if(typeof sdk()?.wallet?.requestPayment!=='function')return 'Хэтэвчийн үйлдэл энэ орчинд байхгүй байна.';if(!endpoint)return 'Төлбөрийн холболтын хаяг байхгүй.';if(!storageOK())return 'Төлбөр сэргээх хадгалалт боломжгүй байна.';if(checking)return 'Хэтэвчийн холболтыг шалгаж байна…';return why||'Хэтэвчийн холболт хараахан бэлэн болоогүй.'}
+ const available=()=>!!endpoint&&credits>0&&checkedUser===uid()&&candidate()&&verifiedAccount&&typeof sdk()?.wallet?.requestPayment==='function'&&storageOK();
+ function status(){if(!sdk())return 'Төлбөрийг Usions дотор нээж ашиглана.';if(!uid()||uid().startsWith('guest_'))return 'Төлбөр ашиглахын тулд бүртгэлээрээ нэвтэрнэ үү.';if(typeof sdk()?.wallet?.requestPayment!=='function')return 'Хэтэвчийн үйлдэл энэ орчинд байхгүй байна.';if(!endpoint)return 'Төлбөрийн холболтын хаяг байхгүй.';if(!storageOK())return 'Төлбөр сэргээх хадгалалт боломжгүй байна.';if(checking)return 'Хэтэвчийн холболтыг шалгаж байна…';return why||'Хэтэвчийн холболт хараахан бэлэн болоогүй.'}
  function updateStatus(){const b=$('helpPayStatus');b.hidden=available();b.title=status();b.setAttribute('aria-label','Хэтэвч шалгах. '+status());const retry=$('retryPayStatus');if(retry){retry.hidden=!(active&&mode==='quick'&&revealed&&balance===0&&retries<3&&!available());retry.title=status();retry.setAttribute('aria-label','Хэтэвч шалгах. '+status());}}
 
  function message(t,retry=false){$('payMessage').textContent=t;$('payAgain').hidden=!retry;$('payLater').hidden=!retry;if(!$('payDialog').open)$('payDialog').showModal()}
  function close(){if($('payDialog').open)$('payDialog').close();busy=false;working=null}
  async function req(step,o={}){for(let attempt=0;attempt<2;attempt++){const token=sdk()?.user?.getToken?.()||sdk()?.config?.authToken;if(!token){if(!attempt){await new Promise(r=>setTimeout(r,700));continue}throw Error('auth')}const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);let r;try{r=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({step,token,...o}),signal:controller.signal});}finally{clearTimeout(timeout)}if(r.status===401&&!attempt){await new Promise(r=>setTimeout(r,700));continue}let d=await r.json();if(!r.ok||!d.ok)throw Error(d.code||'network');return d}throw Error('auth')}
- async function refresh(){if(checking||busy)return;const was=available();if(!endpoint||!candidate()||!sdk()?.wallet?.requestPayment){credits=0;verifiedAdult=false;updateStatus();return}checking=true;const account=uid();updateStatus();try{const d=await req('config');if(account!==uid())throw Error('auth');if(!Number.isSafeInteger(d.credits)||d.credits<=0||d.price!==100)throw Error('price');if(d.service&&sdk()?.config?.serviceId&&d.service!==sdk().config.serviceId)throw Error('service');if(d.userId&&d.userId!==account)throw Error('auth');credits=d.credits;checkedUser=account;verifiedAdult=d.adult===true;why='';if(!verifiedAdult)throw Error('adult')}catch(e){credits=0;verifiedAdult=false;why=({ledger:'Төлбөрийн бүртгэлийн сан холбогдоогүй.',configuration:'Үйлчилгээний төлбөрийн тохиргоо дутуу.',disabled:'Үйлчилгээний төлбөрийн тохиргоо идэвхгүй.',adult:'Насны баталгаажуулалт шаардлагатай.',auth:'Нэвтрэлтийн баталгаажуулалт хүлээгдэж байна.',price:'100₮-ийн ханш баталгаажаагүй.',service:'Үйлчилгээний дугаар зөрж байна.',guest:'Бүртгэлээрээ нэвтэрнэ үү.',origin:'Үйлчилгээний хаягийн зөвшөөрөл дутуу.'})[e.message]||'Төлбөрийн үйлчилгээтэй холбогдож чадсангүй.'}finally{checking=false;if(active&&mode==='quick'&&!revealed&&was!==available())draw();else if(active&&mode==='quick'&&revealed)$('retryBox').hidden=!canRetry();updateStatus();$('resumePurchase').hidden=!read()}}
+ async function refresh(){if(checking||busy)return;const was=available();if(!endpoint||!candidate()||!sdk()?.wallet?.requestPayment){credits=0;verifiedAccount=false;updateStatus();return}checking=true;const account=uid();updateStatus();try{const d=await req('config');if(account!==uid())throw Error('auth');if(!Number.isSafeInteger(d.credits)||d.credits<=0||d.price!==100)throw Error('price');if(d.service&&sdk()?.config?.serviceId&&d.service!==sdk().config.serviceId)throw Error('service');if(d.userId&&d.userId!==account)throw Error('auth');credits=d.credits;checkedUser=account;verifiedAccount=true;why=''}catch(e){credits=0;verifiedAccount=false;why=({ledger:'Төлбөрийн бүртгэлийн сан холбогдоогүй.',configuration:'Үйлчилгээний төлбөрийн тохиргоо дутуу.',disabled:'Үйлчилгээний төлбөрийн тохиргоо идэвхгүй.',adult:'Usions хэтэвчийн зөвшөөрөл шаардлагатай.',auth:'Нэвтрэлтийн баталгаажуулалт хүлээгдэж байна.',price:'100₮-ийн ханш баталгаажаагүй.',service:'Үйлчилгээний дугаар зөрж байна.',guest:'Бүртгэлээрээ нэвтэрнэ үү.',origin:'Үйлчилгээний хаягийн зөвшөөрөл дутуу.'})[e.message]||'Төлбөрийн үйлчилгээтэй холбогдож чадсангүй.'}finally{checking=false;if(active&&mode==='quick'&&!revealed&&was!==available())draw();else if(active&&mode==='quick'&&revealed)$('retryBox').hidden=!canRetry();updateStatus();$('resumePurchase').hidden=!read()}}
  function snapshot(){return {questionCount:TOTAL_QUESTIONS,timeUsed,roundExtra,campaignStage,round,balance,checkpoint,swaps,retries,helps,passed,answered,cat,sessionDate,fiftyUsed,hintUsed,used:[...used],usedCats:[...usedCats]}}
  function deliver(o){const s=o.snapshot;stop();mode='quick';age='all';campaignStage=s.campaignStage;runAccount=Journey.account();cat=s.cat;round=s.round;balance=o.action==='retry'?s.checkpoint:s.balance;checkpoint=s.checkpoint;swaps=s.swaps+(o.action==='swap'?1:0);retries=s.retries+(o.action==='retry'?1:0);helps=s.helps;passed=s.passed;answered=s.answered;sessionDate=s.sessionDate;fiftyUsed=s.fiftyUsed;hintUsed=s.hintUsed;timeUsed=!!s.timeUsed;used=new Set(s.used);usedCats=new Set(s.usedCats);used.add(o.q.id);usedCats.add(o.q.cat);random=Math.random;active=true;show('game');openRound(o.q);clear(o.owner);close()}
  function resumeClock(left){if(active&&!revealed&&mode==='quick'){pausedMs=null;deadline=Date.now()+Math.max(0,left);checkTime();if(!revealed)clock=setInterval(checkTime,100);draw()}}
  async function process(o){if(busy||o.snapshot?.questionCount!==TOTAL_QUESTIONS)return;busy=true;working=o;stop();message('Төлбөрийг шалгаж байна…');try{
-  if(!candidate()||o.owner!==uid())throw Error('adult');
+  if(!candidate()||o.owner!==uid())throw Error('auth');
   const plan=JSON.stringify({snapshot:o.snapshot,q:o.q});const fields={intent:o.intent,action:o.action,plan};
   if(!o.receipt){
-   const config=await req('config');if(config.adult!==true||config.userId&&config.userId!==uid())throw Error('adult');credits=config.credits;checkedUser=uid();verifiedAdult=true;if(credits!==o.credits)throw Error('price');
+   const config=await req('config');if(config.userId&&config.userId!==uid())throw Error('auth');credits=config.credits;checkedUser=uid();verifiedAccount=true;if(credits!==o.credits)throw Error('price');
    const pre=await req('prepare',fields);if(pre.credits!==o.credits)throw Error('price');if(uid()!==o.owner)throw Error('auth');
    // Native Usions dialog. Both documented success and raw PAYMENT_SUCCESS are accepted.
    let r;try{r=await sdk().wallet.requestPayment(o.credits,o.action==='swap'?'50 сая — асуулт солих':'50 сая — үеэс үргэлжлүүлэх',{idempotencyKey:o.intent})}catch(e){
@@ -1342,7 +1342,7 @@ const WalletFlow=(()=>{
  const d=$('walletCheckDialog'),output=$('walletCheckRows');if(!d.open)d.showModal();output.replaceChildren();
  const row=(label,value)=>{const p=document.createElement('p');p.style.margin='8px 0';const b=document.createElement('strong');b.textContent=label+' · ';p.append(b,document.createTextNode(value));output.append(p)};
  const w=sdk()?.wallet;row('Хэтэвч',typeof w?.requestPayment==='function'?'Холбогдсон':'Олдсонгүй');
- row('Бүртгэл',!uid()||uid().startsWith('guest_')?'Нэвтрээгүй':adult()?'Насанд хүрсэн':sdk()?.user?.isAdult?.()===false?'Хүүхэд':'Нас шалгана');
+ row('Бүртгэл',!uid()||uid().startsWith('guest_')?'Нэвтрээгүй':verifiedAccount&&checkedUser===uid()?'Баталгаажсан':'Нэвтэрсэн');
  row('Үйлчилгээний дугаар',String(sdk()?.config?.serviceId||'Тодорхойгүй'));
  row('Баталгаажуулах хаяг',endpoint?'Тохируулсан':'Тохируулаагүй');
  row('Төхөөрөмжийн хадгалалт',storageOK()?'Боломжтой':'Боломжгүй');
@@ -1350,7 +1350,7 @@ const WalletFlow=(()=>{
  await refresh();row('Төлбөрийн төлөв',available()?'Баталгаажуулах холболт бэлэн · 100₮ = '+credits+' кредит':status());
  }
  $('walletCheckMenu').onclick=diagnose;$('helpPayStatus').onclick=diagnose;$('retryPayStatus').onclick=diagnose;
- setInterval(()=>{if(endpoint&&candidate()&&(!credits||checkedUser!==uid()||!verifiedAdult)&&!busy&&!working)refresh();else if(!candidate()&&credits){credits=0;verifiedAdult=false;if(active&&mode==='quick'&&!revealed)draw();updateStatus()}},4000);
+ setInterval(()=>{if(endpoint&&candidate()&&(!credits||checkedUser!==uid()||!verifiedAccount)&&!busy&&!working)refresh();else if(!candidate()&&credits){credits=0;verifiedAccount=false;if(active&&mode==='quick'&&!revealed)draw();updateStatus()}},4000);
  return {available,refresh,diagnose,updateStatus,buy,resume,hasPending:()=>!!read(),inProgress:()=>busy||!!working};
 })();
 </script><script>'use strict';
