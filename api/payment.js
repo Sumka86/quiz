@@ -32,15 +32,15 @@ function createHandler(storeFactory=mongoStore,fetcher=(...a)=>fetch(...a)){
   res.setHeader('Access-Control-Allow-Methods','POST, GET, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Max-Age','600');
   if(req.method==='OPTIONS')return res.status(204).end();res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json; charset=utf-8');
   const out=(n,o)=>res.status(n).json(o);const fail=(n,code)=>out(n,{ok:false,code});const cfg=settings();
-  if(req.method==='GET')return out(200,{ok:true,configured:cfg.valid&&cfg.enabled,version:'6.0',ledger:!!process.env.MONGODB_URI});
+  if(req.method==='GET')return out(200,{ok:true,configured:cfg.valid&&cfg.enabled,version:'6.3',ledger:!!process.env.MONGODB_URI});
   if(req.method!=='POST')return fail(405,'method');if(!cfg.valid)return fail(503,'configuration');
   let b=req.body;if(typeof b==='string')try{b=JSON.parse(b)}catch{return fail(400,'invalid')}if(!b||typeof b!=='object')return fail(400,'invalid');
   const {step,token,receipt,intent,action,plan}=b;if(typeof token!=='string'||!token||token.length>8192)return fail(401,'auth');
   try{
    const auth=await post('/iframe/verify-token',{token,expected_service_id:cfg.service});const u=auth.data;
    if(!auth.ok||!u.user_id)return fail(auth.status>=500?502:401,auth.status>=500?'network':'auth');
-   const uid=String(u.user_id);if(u.is_guest||uid.startsWith('guest_'))return fail(403,'guest');if(u.is_adult!==true)return fail(403,'adult');
-   if(step==='config'){if(!cfg.enabled)return fail(503,'disabled');try{await (await storeFactory()).ready()}catch{return fail(503,'ledger')}return out(200,{ok:true,credits:cfg.amount,price:100,service:cfg.service,userId:uid,adult:true})}
+   const uid=String(u.user_id);if(u.is_guest||uid.startsWith('guest_'))return fail(403,'guest');
+   if(step==='config'){if(!cfg.enabled)return fail(503,'disabled');try{await (await storeFactory()).ready()}catch{return fail(503,'ledger')}return out(200,{ok:true,credits:cfg.amount,price:100,service:cfg.service,userId:uid})}
    if(!['prepare','complete'].includes(step)||!['swap','retry'].includes(action)||typeof intent!=='string'||!/^[a-zA-Z0-9-]{16,100}$/.test(intent)||!validPlan(plan,action))return fail(400,'invalid');
    const id=hash(JSON.stringify([cfg.service,uid,intent]));const planHash=hash(plan);let store;try{store=await storeFactory()}catch{return fail(503,'ledger')}
    if(step==='prepare'){
