@@ -22,7 +22,17 @@ async function mongoStore(){
  })().catch(e=>{connection=null;throw e});
  return connection;
 }
-function settings(){const amount=Number(process.env.USIONS_CREDITS_PER_100_MNT||'100');const service=process.env.USIONS_SERVICE_ID||process.env.USION_SERVICE_ID;return {amount,service,enabled:process.env.PAYMENTS_ENABLED==='true',valid:!!service&&!!process.env.MONGODB_URI&&Number.isSafeInteger(amount)&&amount>0};}
+function settings(){
+ const raw=process.env.USIONS_CREDITS_PER_100_MNT;
+ const amount=Number(raw||'100');const service=(process.env.USIONS_SERVICE_ID||process.env.USION_SERVICE_ID||'').trim();
+ const missing=[];if(!service)missing.push('USIONS_SERVICE_ID');if(!process.env.MONGODB_URI?.trim())missing.push('MONGODB_URI');
+ if(!Number.isSafeInteger(amount)||amount<=0||!raw?.trim())missing.push('USIONS_CREDITS_PER_100_MNT');
+ // No separate activation setting is required once the owner has supplied the actual price and settlement settings.
+ // An explicit false remains an emergency stop. Existing explicit true is supported.
+ const valid=missing.length===0;const enabled=valid&&(!process.env.PAYMENTS_ENABLED||process.env.PAYMENTS_ENABLED==='true');
+ return {amount,service,enabled,valid,missing};
+}
+
 function validPlan(plan,action){if(typeof plan!=='string'||plan.length>32768)return false;try{const {snapshot:s,q}=JSON.parse(plan);return s?.questionCount===10&&Number.isInteger(s.campaignStage)&&s.campaignStage>=1&&s.campaignStage<=100&&Number.isInteger(s.round)&&s.round>=0&&s.round<10&&Number.isInteger(s.swaps)&&s.swaps>=0&&s.swaps<=3&&Number.isInteger(s.retries)&&s.retries>=0&&s.retries<=3&&typeof q?.id==='string'&&typeof q.c==='string'&&Array.isArray(q.w)&&q.w.length===3&&!q.w.includes(q.c)&& (action==='swap'?s.swaps<3&&s.balance>0&&s.balance<=50:s.retries<3&&s.balance===0&&s.checkpoint>0&&s.checkpoint<=50)}catch{return false}}
 function createHandler(storeFactory=mongoStore,fetcher=(...a)=>fetch(...a)){
  async function post(path,body){const r=await fetcher(ROOT+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)});let data={};try{data=await r.json()}catch{}return {ok:r.ok,status:r.status,data}}
@@ -32,7 +42,7 @@ function createHandler(storeFactory=mongoStore,fetcher=(...a)=>fetch(...a)){
   res.setHeader('Access-Control-Allow-Methods','POST, GET, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Max-Age','600');
   if(req.method==='OPTIONS')return res.status(204).end();res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json; charset=utf-8');
   const out=(n,o)=>res.status(n).json(o);const fail=(n,code)=>out(n,{ok:false,code});const cfg=settings();
-  if(req.method==='GET')return out(200,{ok:true,configured:cfg.valid&&cfg.enabled,version:'6.4',ledger:!!process.env.MONGODB_URI});
+  if(req.method==='GET')return out(200,{ok:true,configured:cfg.valid&&cfg.enabled,version:'6.5',ledger:!!process.env.MONGODB_URI,missing:cfg.missing,enabled:cfg.enabled});
   if(req.method!=='POST')return fail(405,'method');if(!cfg.valid)return fail(503,'configuration');
   let b=req.body;if(typeof b==='string')try{b=JSON.parse(b)}catch{return fail(400,'invalid')}if(!b||typeof b!=='object')return fail(400,'invalid');
   const {step,token,receipt,intent,action,plan}=b;if(typeof token!=='string'||!token||token.length>8192)return fail(401,'auth');
