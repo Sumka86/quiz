@@ -1,0 +1,77 @@
+/* v9.5: one stable stage, one question surface, one allocation row. */
+@media (orientation:landscape){
+body:not(.kidsTheme) :is(#game,#arena) .qblock{left:18%!important;top:19%!important;width:64%!important;height:18.5%!important;z-index:10!important;overflow:visible!important}
+body:not(.kidsTheme) :is(#game,#arena) .qblock h2{font-size:clamp(15px,5.3cqh,39px)!important;line-height:1.12!important;padding:3px 8px!important;overflow:hidden!important;display:grid!important;place-content:center!important;}
+body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child{top:11.7%!important;left:32%!important;width:36%!important;height:4.5%!important;border:0!important;background:transparent!important;box-shadow:none!important;gap:5px!important;padding:0!important}
+body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child .eyebrow{font-size:clamp(10px,2.7cqh,19px)!important;white-space:nowrap;flex:0 0 auto!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#progress,#arenaProgress){gap:3px!important;max-width:45%!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#category,#arenaCategory){position:absolute!important;left:-11%!important;top:-83%!important;width:30%!important;max-width:30%!important;height:25%!important;min-height:0!important;font-size:clamp(10px,2.8cqh,19px)!important;line-height:1.05!important;white-space:nowrap!important;overflow:hidden!important;padding:0 3px!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#timer,#arenaTimer){top:1.8%!important;left:45%!important;width:10%!important;height:8.5%!important;min-height:0!important;gap:3px!important}
+body:not(.kidsTheme) :is(#game,#arena) .v93-xp{top:2%!important;right:3%!important;height:7%!important;font-size:clamp(10px,3.2cqh,20px)!important}
+body:not(.kidsTheme) :is(#game,#arena) .studio-top-controls .studio-exit{top:1.8%!important;left:2%!important;height:8.5%!important;width:6%!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers){top:38.5%!important;height:28%!important;left:1.7%!important;width:96.6%!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .target .txt{font-size:clamp(12px,3.6cqh,27px)!important;line-height:1.06!important;overflow:hidden!important;padding:0!important;overflow-wrap:normal!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .target .amount{top:41%!important;font-size:clamp(11px,3.1cqh,21px)!important;height:15%!important;line-height:1!important;color:#fff!important;z-index:8!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .answer:nth-child(2) .amount,body:not(.kidsTheme) :is(#answers,#arenaAnswers) .answer:nth-child(3) .amount{top:36%!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .answer:not(.hasmoney) .amount{opacity:0}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .target .pile{top:53%!important;height:28%!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .answer:nth-child(2) .pile,body:not(.kidsTheme) :is(#answers,#arenaAnswers) .answer:nth-child(3) .pile{top:47%!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .directAmounts{display:none!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .return{bottom:17%!important;right:7%!important;width:clamp(30px,9cqh,55px)!important;height:clamp(30px,9cqh,55px)!important;min-height:0!important;font-size:clamp(16px,5cqh,30px)!important;background:linear-gradient(#fff7d8,#ffcd47)!important;color:#102b62!important;border:2px solid #ffe99a!important;box-shadow:0 2px 0 #8a6211!important;z-index:9!important}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .return:disabled{visibility:hidden!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar{top:70.5%!important;height:10.2%!important;left:27%!important;width:46%!important;gap:0!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child strong{font-size:clamp(22px,7.2cqh,55px)!important;line-height:1.02!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(2){margin-top:0!important;gap:3px!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(2) small,body:not(.kidsTheme) :is(#pool,#arenaPool){font-size:clamp(9px,2.7cqh,18px)!important}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank{opacity:0!important;left:16%!important;top:-90%!important;width:68%!important;height:65%!important;pointer-events:auto!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){position:absolute!important;display:flex!important;left:30%!important;top:62.7%!important;width:40%!important;height:9%!important;align-items:stretch!important;gap:5px!important;z-index:22!important;padding:0!important;margin:0!important;max-width:none!important;background:none!important;pointer-events:auto!important}
+body:not(.kidsTheme) :is(#chips,#arenaChips) button{flex:1!important;width:0!important;min-width:0!important;height:100%!important;min-height:0!important;font-size:clamp(12px,3.7cqh,26px)!important;font-weight:950!important;border:2px solid #fff4bc!important;border-radius:999px!important;background:linear-gradient(#fff9e4,#ffd45b)!important;color:#10234a!important;box-shadow:0 3px 0 #97600c,0 4px 8px #041d65aa!important;padding:0!important}
+body:not(.kidsTheme) :is(#chips,#arenaChips) button.active{background:linear-gradient(#ffe766,#ffaa00)!important;box-shadow:0 3px 0 #a36400,0 0 0 2px #58e5ff,0 0 14px #74dfff!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck{left:25%!important;width:34%!important;bottom:2.8%!important;height:10.2%!important;gap:4px!important;justify-content:center!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile{flex:1 1 0!important;min-width:0!important;max-width:65px!important;width:auto!important;height:100%!important;min-height:0!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools{left:60%!important;right:auto!important;bottom:3.2%!important;top:auto!important;display:flex!important;gap:2px!important;width:5%!important;height:9.3%!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools button{display:none!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools :is(#undo,#arenaUndo){display:grid!important;place-items:center!important;width:100%!important;height:100%!important;min-height:0!important;border:2px solid #ffdd6b!important;background:linear-gradient(#2bbdff,#0756bc)!important;color:#fff!important;border-radius:12px!important}
+body:not(.kidsTheme) #game #confirm,body:not(.kidsTheme) #arena #arenaConfirm{inset:86.8% auto auto 66.5%!important;width:10%!important;height:10.5%!important;font-size:clamp(22px,6cqh,40px)!important}
+/* Topic selection is physically inside the same LED question surface. No full-screen modal. */
+:is(#game,#arena).topic-pending > :is(.qblock,.gamehead,.moneybar,.kidsBar){visibility:visible!important}
+:is(#game,#arena).topic-pending :is(.qblock h2,.qblock .tag,.qblock .clue){visibility:hidden!important}
+:is(#game,#arena).topic-pending > :is(.result,.kidsResult,.answers,#actions,#arenaControls){visibility:hidden!important;pointer-events:none!important}
+:is(#game,#arena).topic-pending .qblock{pointer-events:auto!important;visibility:visible!important}
+:is(#game,#arena) .qblock .round-topic{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;gap:3px!important;display:grid!important;grid-template-rows:21% 65% 12%;align-content:center!important;z-index:95!important;overflow:visible!important;animation:topicEntrance .22s ease-out both}
+:is(#game,#arena) .qblock .round-topic[hidden]{display:none!important}
+.qblock .round-topic .topic-head{display:none!important}
+.qblock .round-topic .topic-title{font-size:clamp(12px,3.4cqh,24px)!important;line-height:1!important;margin:0!important;align-self:center!important}
+.qblock .round-topic .topic-options{height:100%!important;min-height:0!important;gap:clamp(8px,2cqh,20px)!important;width:100%!important;grid-template-columns:1fr 1fr!important}
+.qblock .round-topic .topic-card{height:100%!important;min-height:0!important;max-height:none!important;font-size:clamp(13px,4.2cqh,32px)!important;border-radius:clamp(10px,3cqh,22px)!important;padding:0 5px!important;gap:5px!important;box-shadow:0 3px #ae7415,0 4px 9px #041e60!important;overflow:hidden!important}
+.qblock .round-topic .topic-card strong{min-width:0!important;line-height:1.05!important;white-space:normal!important;overflow-wrap:anywhere!important;max-height:100%!important}
+.qblock .round-topic .topic-icon{font-size:clamp(19px,6cqh,43px)!important;flex:0 0 auto!important}
+.qblock .round-topic .topic-status{min-height:0!important;font-size:clamp(9px,2.4cqh,16px)!important;line-height:1!important;align-self:center!important;margin:0!important}
+.topic-pending .v93-crowd,.topic-pending .v93-reaction{display:none!important}
+body:not(.kidsTheme) .topic-pending .show-bank{pointer-events:none!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#clue,#arenaHint):not([hidden]){bottom:-10%!important;z-index:28!important;font-size:clamp(10px,2.7cqh,20px)!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body:not(.kidsTheme) :is(#game,#arena) .v93-reaction{top:62%!important;left:76%!important;right:3%!important;height:8%!important;font-size:clamp(10px,3cqh,20px)!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#result,#arenaResult):not([hidden]){bottom:1.8%!important;left:22%!important;width:56%!important;max-height:18%!important;overflow:auto!important;grid-template-columns:1fr 1fr!important;align-items:center!important;padding:4px 8px!important;gap:3px!important}
+body:not(.kidsTheme) :is(#result,#arenaResult) :is(p,small,strong,button){font-size:clamp(10px,2.8cqh,20px)!important;line-height:1.08!important}
+body:not(.kidsTheme) :is(#result,#arenaResult) :is(#next,#arenaNext){min-height:28px!important;height:auto!important;padding:4px!important}
+/* Kids retain their simpler stage, with the same inline topic mechanic. */
+.kidsTheme #game .qblock{position:relative!important;min-height:100px!important}
+.kidsTheme #game.topic-pending .qblock{height:45cqh!important;min-height:130px!important}
+.kidsTheme #game.topic-pending .qblock .topic-card{font-size:clamp(15px,5cqh,30px)!important}
+.kidsTheme #game.topic-pending .kid-topic-exit{height:28px!important;min-height:28px!important;padding:0 12px!important}
+}
+@media (orientation:landscape){
+body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){top:61.8%!important;height:8.3%!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar{top:71.2%!important;height:9.5%!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child strong{font-size:clamp(21px,6.6cqh,52px)!important}
+body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child{justify-content:center!important;left:29%!important;width:42%!important}
+body:not(.kidsTheme) :is(#game,#arena).topic-pending>.v93-xp{visibility:visible!important}
+body:not(.kidsTheme) :is(#game,#arena) .answer:is(.good,.bad){box-shadow:none!important;border:0!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#result,#arenaResult):not([hidden]){left:23%!important;width:54%!important;bottom:2.1%!important;height:13.5%!important;max-height:none!important;min-height:0!important;display:grid!important;grid-template-columns:1.1fr 1fr 1fr!important;grid-template-rows:auto!important;gap:5px!important;padding:3px 7px!important;overflow:visible!important;align-items:center!important}
+body:not(.kidsTheme) :is(#result,#arenaResult) .resultnums{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;margin:0!important;padding:0!important;min-width:0!important}
+body:not(.kidsTheme) :is(#result,#arenaResult) .resultnums>div{padding:0!important;margin:0!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body:not(.kidsTheme) :is(#result,#arenaResult) :is(#next,#arenaNext){grid-column:auto!important;width:100%!important;min-height:34px!important;height:100%!important;max-height:100%!important;font-size:clamp(10px,2.8cqh,19px)!important;margin:0!important;white-space:normal!important;line-height:1.1!important}
+body:not(.kidsTheme) :is(#result,#arenaResult):has(:is(#stageBanner,#retryBox):not([hidden])){height:auto!important;max-height:28%!important;grid-template-columns:1fr 1fr!important;overflow:auto!important}
+body:not(.kidsTheme) #result :is(#stageBanner,#retryBox):not([hidden]){grid-column:1/-1!important}
+body:not(.kidsTheme) #result #correct{font-size:clamp(10px,2.6cqh,18px)!important;overflow-wrap:anywhere!important}
+}

@@ -1,0 +1,76 @@
+/* v10: only dynamic text inside real game surfaces; no reveal panel. */
+@media(orientation:landscape){
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child{left:10%!important;top:1.2%!important;width:39%!important;height:10.8%!important;border-radius:999px!important;gap:1.1cqw!important;isolation:isolate;background:linear-gradient(180deg,#0c57af,#031b53 54%,#072b83)!important;border:2px solid #fff0a6!important;box-shadow:0 0 0 2px #dc8b12,0 0 0 4px #ffbf35,0 0 14px #ffc647c9,inset 0 0 9px #1a9dff!important;}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child::before{content:'';position:absolute;inset:-3px;border-radius:999px;pointer-events:none;background:radial-gradient(circle,#fffbcf 0 1.5px,#fff6a3 2px,transparent 3px) left top/18px 6px repeat-x,radial-gradient(circle,#fffbcf 0 1.5px,#fff6a3 2px,transparent 3px) left bottom/18px 6px repeat-x;filter:drop-shadow(0 0 3px #ffde45);z-index:-1;}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child small{display:none!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child .coin10{width:8.8cqh;height:8.8cqh;flex:none;object-fit:contain;filter:drop-shadow(0 0 5px #ffd34a);}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child strong{font-size:clamp(18px,6.15cqh,49px)!important;letter-spacing:-.035em!important;font-weight:950!important;color:#ffe27a!important;text-shadow:0 2px 0 #985412,0 0 8px #ffd54880!important;}
+body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child{top:13.1%!important}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank{left:32%!important;width:36%!important;top:58.7%!important;height:12.4%!important;background:radial-gradient(ellipse at 50% 0,#3dbbff,#0b53a9 55%,#051f5c)!important;border:2px solid #ffd868!important;border-radius:46%/25%!important;box-shadow:0 2px 0 #b16a13,0 0 9px #ffcc3477,inset 0 1px 2px #b5edff!important;padding:0 1.2cqw!important;gap:0 .05cqw!important;align-content:center!important;}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank i{flex:0 0 18.5%!important;width:18.5%!important;height:85%!important;margin-block:-1.85cqh!important;background:url('cash10.webp') center/contain no-repeat!important;filter:drop-shadow(0 2px 1px #22132b90)!important;transform:rotate(-4deg);}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank i:nth-child(even){transform:rotate(4deg)}
+body:not(.kidsTheme) :is(#answers,#arenaAnswers) .target .pile i{background:url('cash10.webp') center/contain no-repeat!important;width:clamp(18px,6.9cqh,49px)!important;height:clamp(12px,4.8cqh,35px)!important;filter:drop-shadow(0 1px 2px #001c4b)!important;}
+body:not(.kidsTheme) :is(#game,#arena) .v93-reaction{left:72%!important;right:3%!important;top:63%!important;height:7.4%!important;color:#fff4b1;font-size:clamp(11px,3.2cqh,24px)!important;}
+/* Keep all round controls reachable, without a result card or duplicate amounts. */
+body:not(.kidsTheme) #game #result:not([hidden]){display:flex!important;align-items:center!important;justify-content:center!important;gap:1.5cqw!important;left:24%!important;width:52%!important;bottom:2.6%!important;height:11%!important;max-height:none!important;min-height:0!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;overflow:visible!important;pointer-events:none!important;}
+body:not(.kidsTheme) #game #result :is(#correct,.resultnums,#stageBanner){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;margin:0!important;border:0!important;}
+body:not(.kidsTheme) #game #result #next{pointer-events:auto!important;display:grid!important;place-items:center!important;min-height:0!important;height:100%!important;width:clamp(70px,18cqw,230px)!important;max-width:100%!important;margin:0!important;border-radius:999px!important;border:2px solid #fff3b0!important;background:linear-gradient(#fff6b2,#ffce2b 55%,#efa70c)!important;color:#14243b!important;box-shadow:0 3px 0 #a86507,0 0 12px #ffdc6b77!important;font-size:0!important;}
+body:not(.kidsTheme) #game #result #next::after{content:'➜';font-size:clamp(24px,7cqh,50px);line-height:1;}
+body:not(.kidsTheme) #game #result #next[data-final='true']::after{content:'✓';}
+body:not(.kidsTheme) #game #result:has(#retryBox:not([hidden])){left:16%!important;width:68%!important;height:auto!important;min-height:11%!important;max-height:19%!important;align-items:center!important;}
+body:not(.kidsTheme) #game #result #retryBox:not([hidden]){display:flex!important;flex-direction:column!important;gap:1px!important;pointer-events:auto!important;padding:3px 7px!important;max-width:60%!important;border:1px solid #86dcff!important;border-radius:12px!important;background:#07275de8!important;color:white!important;margin:0!important;overflow:auto!important;}
+body:not(.kidsTheme) #game #result #retryBox :is(strong,small){font-size:clamp(8px,2.3cqh,15px)!important;color:#eaf7ff!important;line-height:1.05!important;}
+body:not(.kidsTheme) #game #result #retryBox button{min-height:28px!important;margin:0!important;padding:2px 5px!important;font-size:clamp(10px,2.6cqh,17px)!important;}
+body:not(.kidsTheme) #game #result:has(#retryBox:not([hidden])) #next{height:10cqh!important;align-self:center!important;}
+body:not(.kidsTheme) #game:has(#result:not([hidden])) .show-bank{opacity:0!important;}
+/* Emotion layer: original animated spectators, spotlight wash, real moving POV hands. */
+:is(#game,#arena) .v10-emotion{position:absolute;inset:0;z-index:16;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .18s;}
+:is(#game,#arena).v93-cheer .v10-emotion,:is(#game,#arena).v93-sad .v10-emotion{opacity:1;}
+:is(#game,#arena) .v10-emotion::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at 10% 35%,#ffd64b35,transparent 36%),radial-gradient(ellipse at 90% 35%,#2fffaf35,transparent 36%);}
+:is(#game,#arena).v93-cheer .v10-emotion::before{opacity:1;animation:v10glow 1.4s ease-in-out 2 alternate;}
+:is(#game,#arena).v93-sad .v10-emotion::before{opacity:1;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#17093e55 80%),radial-gradient(ellipse at 0% 40%,#ff31563d,transparent 40%),radial-gradient(ellipse at 100% 40%,#ff31563d,transparent 40%);}
+.v10-audience{position:absolute;top:25%;width:12%;height:17%;display:flex;align-items:end;justify-content:center;gap:0;filter:drop-shadow(0 0 5px #56c9ff);}
+.v10-audience.left{left:1.5%;}.v10-audience.right{right:1.5%;}.v10-person{width:36%;height:100%;overflow:visible;transform-origin:50% 100%;}.v10-person:nth-child(2){height:113%;z-index:1;}.v10-person:nth-child(3){height:91%;}
+.v10-person .arm{transform-box:fill-box;transform-origin:50% 95%;}.v10-person .sadface{display:none;}.v93-sad .v10-person .happyface{display:none;}.v93-sad .v10-person .sadface{display:block;}
+.v93-cheer .v10-person{animation:v10bounce .52s ease-in-out 5 alternate;}.v93-cheer .v10-person:nth-child(2){animation-delay:.10s;}.v93-cheer .v10-person .arm.a{animation:v10clapA .35s ease-in-out 7 alternate;}.v93-cheer .v10-person .arm.b{animation:v10clapB .35s ease-in-out 7 alternate;}.v93-sad .v10-person{animation:v10sad .75s ease-out both;}.v93-sad .v10-person .arm.a{transform:rotate(-27deg);}.v93-sad .v10-person .arm.b{transform:rotate(27deg);}
+body:not(.kidsTheme) :is(#game,#arena).v93-cheer .show-hand.left{animation:v10handL .48s ease-in-out 4 alternate!important;z-index:18!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-cheer .show-hand.right{animation:v10handR .48s ease-in-out 4 alternate!important;z-index:18!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-sad .show-hand{animation:v10handSad .8s ease-out both!important;}
+:is(#game,#arena) .v93-crowd{display:none!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-cheer .moneybar>div:first-child{box-shadow:0 0 0 2px #f9d23a,0 0 16px #7aff85aa,inset 0 0 11px #20e97b88!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-sad .moneybar>div:first-child{box-shadow:0 0 0 2px #ff7c6a,0 0 13px #ff3d6388,inset 0 0 11px #fe365b66!important;}
+:is(#game,#arena) .v10-balance-pop{animation:v10balance .5s ease-out;}
+}
+@keyframes v10balance{40%{transform:scale(1.10);filter:brightness(1.2)}}@keyframes v10glow{to{opacity:.45}}@keyframes v10bounce{to{transform:translateY(-8%) rotate(-4deg)}}@keyframes v10clapA{to{transform:rotate(32deg)}}@keyframes v10clapB{to{transform:rotate(-32deg)}}@keyframes v10sad{to{transform:translateY(8%) rotate(7deg);opacity:.72}}@keyframes v10handL{to{transform:translate(3cqw,-1.1cqh) rotate(9deg)}}@keyframes v10handR{to{transform:translate(-3cqw,-1.1cqh) rotate(-9deg)}}@keyframes v10handSad{to{transform:translateY(1.8cqh) rotate(-3deg)}}
+/* Leaderboard: same blue-and-gold show identity, with real SDK name/image fields. */
+#rank .rankHub{background:linear-gradient(145deg,#08245c,#0b4d9f 56%,#09265f)!important;border:2px solid #ffd365!important;border-radius:20px!important;box-shadow:0 0 0 2px #b77b14,0 0 16px #49c6ff70!important;color:#eef7ff!important;}
+#rank .rankHub :is(h1,.rankSummary p,.rankFoot,.rankFilterGrid label){color:#eaf6ff!important;}
+#rankList .v97-rank-row{background:linear-gradient(#165fbc,#07327e)!important;color:white!important;border-color:#66caff!important;box-shadow:0 2px 0 #05224e!important;border-radius:999px!important;}
+#rankList .v97-rank-row .v97-rank-info small{color:#d2e7ff!important;}
+#rankList .v97-rank-row .v97-rank-score{color:#ffdf62!important;text-shadow:0 1px 1px #132854;}
+#rankList .v97-rank-row:nth-child(1){background:linear-gradient(#fff0a0,#f1b623)!important;color:#162642!important;border-color:#fff8c1!important;}
+#rankList .v97-rank-row:nth-child(2){background:linear-gradient(#f0f7ff,#b5c7e2)!important;color:#162642!important;border-color:#fff!important;}
+#rankList .v97-rank-row:nth-child(3){background:linear-gradient(#ffd6a6,#e99543)!important;color:#162642!important;border-color:#ffe7cb!important;}
+#rankList .v97-rank-row:nth-child(-n+3) .v97-rank-info small{color:#34415a!important;}
+#rankList .v97-rank-row:nth-child(-n+3) .v97-rank-score{background:#082c76;border:1px solid #ffe0a1;border-radius:999px;padding:3px 7px!important;}
+#rankList .v97-rank-row.rankMe{outline:2px solid #7dffba;outline-offset:-2px;}
+@media(prefers-reduced-motion:reduce){.v10-person,.v10-person .arm,.v10-emotion::before,.v10-balance-pop,.v93-cheer .show-hand,.v93-sad .show-hand{animation:none!important;}}
+@media(orientation:landscape){
+body:not(.kidsTheme) #game:has(#result:not([hidden])) .show-bank{opacity:1!important;}
+/* The central tray covers the original static money art even after reveal. */
+body:not(.kidsTheme) :is(#game,#arena) .show-bank{left:29%!important;width:42%!important;top:59.2%!important;height:11.4%!important;border-radius:48%/29%!important;}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank i{height:100%!important;flex-basis:18.8%!important;max-height:10cqh!important;}
+.v10-audience{width:14.5%;height:23%;top:20.8%;background-position:center bottom;background-size:contain;background-repeat:no-repeat;}
+.v10-audience .v10-person{display:none;}
+.v10-audience.left{left:0.6%;}.v10-audience.right{right:0.6%;}
+.kidsTheme .v10-audience{display:none;}
+.kidsTheme .v93-crowd{display:flex!important;}
+}
+@keyframes v10crowdArt{to{transform:translateY(-5%) scale(1.055) rotate(-2deg)}}@keyframes v10crowdSad{to{transform:translateY(5%) scale(.95);filter:drop-shadow(0 0 5px #fa647b);}}
+@media(prefers-reduced-motion:reduce){.v10-audience{animation:none!important}}
+@media(orientation:landscape){
+body:not(.kidsTheme) :is(#game,#arena) .show-bank:not(:has(i:not([hidden]))){visibility:visible!important;pointer-events:none!important;}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank:not(:has(i:not([hidden]))){background:radial-gradient(ellipse at 50% 5%,#1c79c4,#074084 68%,#05235f)!important;}
+}
+#rank .rankHub select{color:#183967!important;background:#f5faff!important;opacity:1!important;}
+#rank .rankHub select:disabled{color:#526780!important;background:#dce9fb!important;}
