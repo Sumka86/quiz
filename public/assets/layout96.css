@@ -1,4 +1,4 @@
-@media (orientation:landscape){
+@media (orientation:landscape), (orientation:portrait){
 body:not(.kidsTheme) :is(#game,#arena) .moneybar{inset:0!important;width:100%!important;height:100%!important;background:none!important;z-index:12!important;pointer-events:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
 body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(-n+2){position:absolute!important;top:1.7%!important;height:9%!important;width:27%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:clamp(7px,2cqh,14px)!important;border:1px solid #58caff!important;box-shadow:inset 0 1px 0 #ffffff45,0 2px 5px #00163b99!important;background:linear-gradient(#123f8f,#082557)!important;padding:1px 4px!important;margin:0!important;box-sizing:border-box!important}
 body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child{left:10%!important}

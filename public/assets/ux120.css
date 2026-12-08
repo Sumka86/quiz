@@ -1,5 +1,5 @@
 /* v12: one layout coordinate system, no overlapping labels or nested console frames. */
-@media (orientation:landscape) {
+@media (orientation:landscape), (orientation:portrait){
  body:not(.kidsTheme) :is(#game,#arena) {
    --v12-control-h: clamp(30px, 8.3cqh, 54px);
    --v12-ctrl-bottom: 3.1%;
@@ -96,7 +96,7 @@
  .kidsTheme :is(#game,#arena) .gamehead>div:first-child>.tag{position:static!important;display:block!important;transform:none!important;max-width:100%!important;}
  body:not(.kidsTheme) :is(#game,#arena) .gamehead>.timer{font-variant-numeric:tabular-nums!important;}
 }
-@media (orientation:landscape) {
+@media (orientation:landscape), (orientation:portrait){
  body:not(.kidsTheme) #game #round,body:not(.kidsTheme) #arena #arenaRound {font-size:clamp(10px,2.85cqh,20px)!important;line-height:1.1!important;letter-spacing:0!important;}
  /* Integrate cash and denominations into one shallow tray, covering the old smaller ring. */
  body:not(.kidsTheme) :is(#game,#arena) .moneybar::before {
@@ -112,6 +112,6 @@
  body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile :is(.helpName,.helpIcon){transform:translateY(1px)!important;}
  body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small{background:#c83459!important;color:#fff!important;}
 }
-@media (orientation:landscape) {
+@media (orientation:landscape), (orientation:portrait){
  body:not(.kidsTheme) :is(#game,#arena):not(.topic-pending) :is(#progress,#arenaProgress) :is(i:first-child:not(.done),i.done+i:not(.done)){background:#ffdb65!important;border-color:#fff2b9!important;box-shadow:0 0 4px #ffdb68!important;}
 }

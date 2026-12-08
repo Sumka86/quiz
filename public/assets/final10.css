@@ -1,5 +1,5 @@
 /* v10: only dynamic text inside real game surfaces; no reveal panel. */
-@media(orientation:landscape){
+@media (orientation:landscape), (orientation:portrait){
 body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child{left:10%!important;top:1.2%!important;width:39%!important;height:10.8%!important;border-radius:999px!important;gap:1.1cqw!important;isolation:isolate;background:linear-gradient(180deg,#0c57af,#031b53 54%,#072b83)!important;border:2px solid #fff0a6!important;box-shadow:0 0 0 2px #dc8b12,0 0 0 4px #ffbf35,0 0 14px #ffc647c9,inset 0 0 9px #1a9dff!important;}
 body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child::before{content:'';position:absolute;inset:-3px;border-radius:999px;pointer-events:none;background:radial-gradient(circle,#fffbcf 0 1.5px,#fff6a3 2px,transparent 3px) left top/18px 6px repeat-x,radial-gradient(circle,#fffbcf 0 1.5px,#fff6a3 2px,transparent 3px) left bottom/18px 6px repeat-x;filter:drop-shadow(0 0 3px #ffde45);z-index:-1;}
 body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child small{display:none!important}
@@ -54,8 +54,8 @@ body:not(.kidsTheme) :is(#game,#arena).v93-sad .moneybar>div:first-child{box-sha
 #rankList .v97-rank-row:nth-child(-n+3) .v97-rank-info small{color:#34415a!important;}
 #rankList .v97-rank-row:nth-child(-n+3) .v97-rank-score{background:#082c76;border:1px solid #ffe0a1;border-radius:999px;padding:3px 7px!important;}
 #rankList .v97-rank-row.rankMe{outline:2px solid #7dffba;outline-offset:-2px;}
-@media(prefers-reduced-motion:reduce){.v10-person,.v10-person .arm,.v10-emotion::before,.v10-balance-pop,.v93-cheer .show-hand,.v93-sad .show-hand{animation:none!important;}}
-@media(orientation:landscape){
+@media (prefers-reduced-motion:reduce){.v10-person,.v10-person .arm,.v10-emotion::before,.v10-balance-pop,.v93-cheer .show-hand,.v93-sad .show-hand{animation:none!important;}}
+@media (orientation:landscape), (orientation:portrait){
 body:not(.kidsTheme) #game:has(#result:not([hidden])) .show-bank{opacity:1!important;}
 /* The central tray covers the original static money art even after reveal. */
 body:not(.kidsTheme) :is(#game,#arena) .show-bank{left:29%!important;width:42%!important;top:59.2%!important;height:11.4%!important;border-radius:48%/29%!important;}
@@ -67,8 +67,8 @@ body:not(.kidsTheme) :is(#game,#arena) .show-bank i{height:100%!important;flex-b
 .kidsTheme .v93-crowd{display:flex!important;}
 }
 @keyframes v10crowdArt{to{transform:translateY(-5%) scale(1.055) rotate(-2deg)}}@keyframes v10crowdSad{to{transform:translateY(5%) scale(.95);filter:drop-shadow(0 0 5px #fa647b);}}
-@media(prefers-reduced-motion:reduce){.v10-audience{animation:none!important}}
-@media(orientation:landscape){
+@media (prefers-reduced-motion:reduce){.v10-audience{animation:none!important}}
+@media (orientation:landscape), (orientation:portrait){
 body:not(.kidsTheme) :is(#game,#arena) .show-bank:not(:has(i:not([hidden]))){visibility:visible!important;pointer-events:none!important;}
 body:not(.kidsTheme) :is(#game,#arena) .show-bank:not(:has(i:not([hidden]))){background:radial-gradient(ellipse at 50% 5%,#1c79c4,#074084 68%,#05235f)!important;}
 }

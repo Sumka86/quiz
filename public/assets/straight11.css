@@ -1,5 +1,5 @@
 /* v11: straight, equally sized answer podiums; one coordinate system for text and trapdoors. */
-@media(orientation:landscape){
+@media (orientation:landscape), (orientation:portrait){
 body:is([data-view=game],[data-view=arena]):not(.kidsTheme) :is(#game,#arena):not([hidden]){background-image:url('studio-straight11.webp')!important;}
 body:not(.kidsTheme) :is(#game,#arena) :is(#answers,#arenaAnswers){left:2.15%!important;width:95.7%!important;top:39.7%!important;height:22.2%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.05cqw!important;align-items:stretch!important;}
 body:not(.kidsTheme) :is(#game,#arena) :is(#answers,#arenaAnswers) .answer{width:100%!important;min-width:0!important;transform:none!important;}

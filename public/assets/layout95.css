@@ -1,5 +1,5 @@
 /* v9.5: one stable stage, one question surface, one allocation row. */
-@media (orientation:landscape){
+@media (orientation:landscape), (orientation:portrait){
 body:not(.kidsTheme) :is(#game,#arena) .qblock{left:18%!important;top:19%!important;width:64%!important;height:18.5%!important;z-index:10!important;overflow:visible!important}
 body:not(.kidsTheme) :is(#game,#arena) .qblock h2{font-size:clamp(15px,5.3cqh,39px)!important;line-height:1.12!important;padding:3px 8px!important;overflow:hidden!important;display:grid!important;place-content:center!important;}
 body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child{top:11.7%!important;left:32%!important;width:36%!important;height:4.5%!important;border:0!important;background:transparent!important;box-shadow:none!important;gap:5px!important;padding:0!important}
@@ -60,7 +60,7 @@ body:not(.kidsTheme) :is(#result,#arenaResult) :is(#next,#arenaNext){min-height:
 .kidsTheme #game.topic-pending .qblock .topic-card{font-size:clamp(15px,5cqh,30px)!important}
 .kidsTheme #game.topic-pending .kid-topic-exit{height:28px!important;min-height:28px!important;padding:0 12px!important}
 }
-@media (orientation:landscape){
+@media (orientation:landscape), (orientation:portrait){
 body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){top:61.8%!important;height:8.3%!important}
 body:not(.kidsTheme) :is(#game,#arena) .moneybar{top:71.2%!important;height:9.5%!important}
 body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child strong{font-size:clamp(21px,6.6cqh,52px)!important}

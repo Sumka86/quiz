@@ -16,7 +16,7 @@
  const kid=kidAnswer;kidAnswer=function(i,timeout=false){let was=revealed;kid(i,timeout);if(!was&&revealed){let ok=i>=0&&current.options[i]===current.c;react(el('game'),ok?'win':'sad',ok?'+100 XP':'0 XP')}};
  // Update profile after rank write (the existing record layer validates paid assistance).
  const rec=RankHub.record;RankHub.record=function(x){let before=total();let promise=rec(x);let after=total();refresh();if(!el('end').hidden&&after>before)p2.firstChild.textContent=`★ ${format(after)} XP (+${format(after-before)})`;Promise.resolve(promise).finally(refresh).catch(()=>{});return promise};
- const mq=matchMedia('(orientation: portrait)');function orient(){document.querySelector('.shell').inert=mq.matches;document.querySelector('.rotate-device').setAttribute('aria-hidden',String(!mq.matches))}mq.addEventListener?.('change',orient);orient();document.addEventListener('keydown',e=>{if(mq.matches&&/Key[ABCD]/.test(e.code)){e.stopImmediatePropagation();e.preventDefault()}},true);
+
  // Existing progress state and native money score kept; XP from detailed shared records.
  new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['data-view']});refresh();
 })();
