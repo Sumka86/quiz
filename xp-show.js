@@ -1,0 +1,22 @@
+'use strict';
+(()=>{
+ const el=id=>document.getElementById(id), make=(tag,cls,t='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=t;return n};
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const total=()=>RankHub.xpTotal(RankHub.local());
+ const format=n=>n.toLocaleString('en-US');
+ const profile=make('div','v93-profile');profile.setAttribute('role','status');const p2=make('div','v93-profile');el('rank').querySelector('h1').after(profile);el('end').querySelector('h1').after(p2);const p3=make('div','v93-profile');el('menu').querySelector('.hero-copy').append(p3);
+ function refresh(){let x=total();for(let p of [profile,p2,p3]){p.replaceChildren(make('strong','',`★ ${format(x)} XP`),make('span','',`Түвшин ${RankHub.levelXP(x)}`));let bar=make('span','v93-meter'),fill=make('i','');fill.style.width=(x%1000)/10+'%';bar.append(fill);p.append(bar)}for(const id of ['game','arena']){let n=el(id).querySelector('.v93-xp');if(n)n.textContent=`★ ${format(x)} XP · ${RankHub.levelXP(x)}`}}
+ for(const id of ['game','arena']){let main=el(id),art=make('div','v93-stage-art'),reaction=make('div','v93-reaction'),xp=make('div','v93-xp');art.setAttribute('aria-hidden','true');main.append(reaction,xp);main.querySelector('.studio-exit').textContent='‹';main.querySelector('.studio-exit').title='Гарах';}
+ for(const b of document.querySelectorAll('.studio-top-controls :is(.studio-light,.studio-audio,.studio-music),.studio-help-toggle')){b.hidden=true;b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
+ for(const b of document.querySelectorAll('.helpTile')){let label=b.getAttribute('aria-label');if(label)b.title=label;let name=b.querySelector('.helpName');if(name&&/Time$|extraTime/i.test(b.id))for(const n of name.childNodes)if(n.nodeType===3)n.textContent='+5';}
+ for(const id of ['confirm','arenaConfirm'])el(id).textContent='✓';
+ function resetReaction(main){main.classList.remove('v93-cheer','v93-sad');main.querySelectorAll('.v93-confetti').forEach(n=>n.remove());let r=main.querySelector('.v93-reaction');if(r)r.textContent='';}
+ function react(main,kind,label){resetReaction(main);let r=main.querySelector('.v93-reaction');if(!r)return;let good=kind!=='sad';if(main.id==='game'&&mode==='quick'&&(swaps||retries))label=label.replace(/\+100 XP/g,'✓');r.textContent=good?'✓':'✕';r.setAttribute('aria-label',good?'Мөнгө хамгааллаа':'Мөнгө алдлаа');main.classList.add(good?'v93-cheer':'v93-sad');if(good&&!reduced()){for(let i=0;i<22;i++){let f=make('i','v93-confetti');f.style.left=(7+(i*31)%86)+'%';f.style.width=(4+i%4)+'px';f.style.height=(8+i%5)+'px';f.style.background=['#ffdf45','#30dfff','#a5ff5c','#f879c3'][i%4];f.style.setProperty('--dx',((i%7)-3)*12+'px');f.style.animationDelay=(i%5)*.08+'s';main.append(f);setTimeout(()=>f.remove(),1900)}}}
+ const prior=new Map(),fx=window.DropFX;window.DropFX={...fx,reset(id){prior.delete(id);resetReaction(el(id).closest('main'));fx.reset(id);refresh()},board(id,values,balance,phase,key){fx.board(id,values,balance,phase,key);let old=prior.get(id),main=el(id).closest('main');if(phase!=='question'&&(!old||old.phase==='question')){let cards=[...el(id).children],correct=cards.findIndex(c=>c.classList.contains('good')),kept=values[correct]||0,loss=Math.max(0,(id==='answers'?balance:(old?.balance??balance))-kept);if(kept>0&&loss===0)react(main,'win','+100 XP');else if(kept>0){react(main,'sad','−'+format(loss*1000000)+' ₮ · +100 XP');/* partial answer: green highlight after loss beat */setTimeout(()=>{if(main.classList.contains('v93-sad')&&!main.hidden&&prior.get(id)?.phase!=='question')react(main,'win','+100 XP')},650)}else react(main,'sad','0 XP')}prior.set(id,{phase,key,balance});},end(ok){fx.end(ok);refresh()}};
+ const kid=kidAnswer;kidAnswer=function(i,timeout=false){let was=revealed;kid(i,timeout);if(!was&&revealed){let ok=i>=0&&current.options[i]===current.c;react(el('game'),ok?'win':'sad',ok?'+100 XP':'0 XP')}};
+ // Update profile after rank write (the existing record layer validates paid assistance).
+ const rec=RankHub.record;RankHub.record=function(x){let before=total();let promise=rec(x);let after=total();refresh();if(!el('end').hidden&&after>before)p2.firstChild.textContent=`★ ${format(after)} XP (+${format(after-before)})`;Promise.resolve(promise).finally(refresh).catch(()=>{});return promise};
+
+ // Existing progress state and native money score kept; XP from detailed shared records.
+ new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['data-view']});refresh();
+})();

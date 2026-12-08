@@ -1,0 +1,30 @@
+@media (orientation:landscape), (orientation:portrait){
+body:not(.kidsTheme) :is(#game,#arena) .moneybar{inset:0!important;width:100%!important;height:100%!important;background:none!important;z-index:12!important;pointer-events:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(-n+2){position:absolute!important;top:1.7%!important;height:9%!important;width:27%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:clamp(7px,2cqh,14px)!important;border:1px solid #58caff!important;box-shadow:inset 0 1px 0 #ffffff45,0 2px 5px #00163b99!important;background:linear-gradient(#123f8f,#082557)!important;padding:1px 4px!important;margin:0!important;box-sizing:border-box!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child{left:10%!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(2){left:57%!important;background:linear-gradient(#087eae,#064879)!important;border-color:#6ce7ff!important;width:27%!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(-n+2) small{display:block!important;font-size:clamp(8px,2.25cqh,16px)!important;line-height:1!important;color:#d2eeff!important;margin:0!important;font-weight:700!important;text-shadow:none!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(-n+2) strong{display:block!important;font-size:clamp(14px,4.25cqh,30px)!important;line-height:1.08!important;font-weight:950!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;letter-spacing:-.035em!important;color:#ffe372!important;text-shadow:0 1px 2px #001b49!important}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:nth-child(2) strong{color:#f1feff!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#timer,#arenaTimer){left:39%!important;width:16%!important;top:1.7%!important;height:9%!important}
+body:not(.kidsTheme) :is(#game,#arena) .v93-xp{right:1.6%!important;top:1.8%!important;height:8.5%!important;width:13%!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden!important;padding:0 2px!important;font-size:clamp(8px,2.45cqh,17px)!important}
+body:not(.kidsTheme) :is(#game,#arena) :is(#category,#arenaCategory){left:-11.5%!important;top:-34%!important;width:24%!important;max-width:24%!important;height:23%!important;font-size:clamp(9px,2.4cqh,17px)!important}
+body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child{left:36%!important;width:44%!important;top:12.8%!important}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank{left:32%!important;top:60.6%!important;width:36%!important;height:8.2%!important;opacity:0!important;z-index:2!important;pointer-events:auto!important}
+body:not(.kidsTheme) :is(#game,#arena) .show-hand{top:79%!important;width:15cqw!important;z-index:3!important}
+body:not(.kidsTheme) :is(#game,#arena) .show-hand.left{left:6%!important;right:auto!important}
+body:not(.kidsTheme) :is(#game,#arena) .show-hand.right{right:6%!important;left:auto!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){left:27.5%!important;top:71.0%!important;width:45%!important;height:10.6%!important;gap:clamp(4px,1cqh,9px)!important;z-index:22!important}
+body:not(.kidsTheme) :is(#chips,#arenaChips) button{font-size:clamp(12px,3.8cqh,26px)!important;box-shadow:0 3px 0 #ad720d,inset 0 1px 1px #fff!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)::before{content:'';position:absolute;left:22%;width:56%;bottom:1.7%;height:13%;border:1px solid #69dcff;border-radius:clamp(12px,4cqh,28px);background:linear-gradient(#0e4c9a,#052765);box-shadow:inset 0 1px 0 #c0f5ff6b,0 2px 8px #001d6599;pointer-events:none;z-index:14}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck{left:23%!important;width:36%!important;bottom:3.1%!important;height:10.3%!important;gap:clamp(3px,.9cqh,7px)!important;z-index:23!important;justify-content:stretch!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile{max-width:none!important;min-height:0!important;flex:1 1 0!important;box-shadow:0 2px 0 #a56b0a,inset 0 1px 1px #c8f6ff!important;border-radius:clamp(7px,2.8cqh,17px)!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile svg{width:clamp(18px,5.8cqh,37px)!important;height:clamp(18px,5.8cqh,37px)!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small{bottom:-2px!important;right:-2px!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools{left:60%!important;width:6%!important;bottom:3.1%!important;height:10.3%!important;z-index:23!important}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools :is(#undo,#arenaUndo){border-radius:clamp(7px,2.8cqh,17px)!important}
+body:not(.kidsTheme) #game #confirm,body:not(.kidsTheme) #arena #arenaConfirm{inset:86.6% auto auto 67%!important;width:10%!important;height:10.3%!important;z-index:23!important;border-radius:clamp(7px,2.8cqh,17px)!important}
+body:not(.kidsTheme) :is(#game,#arena) .v93-reaction{top:62%!important;left:76%!important;right:2%!important}
+body:not(.kidsTheme) :is(#game,#arena).topic-pending .show-bank{pointer-events:none!important}
+body:not(.kidsTheme) :is(#game,#arena):has(:is(#result,#arenaResult):not([hidden])) .show-bank{pointer-events:none!important}
+}

@@ -1,0 +1,117 @@
+/* v12: one layout coordinate system, no overlapping labels or nested console frames. */
+@media (orientation:landscape), (orientation:portrait){
+ body:not(.kidsTheme) :is(#game,#arena) {
+   --v12-control-h: clamp(30px, 8.3cqh, 54px);
+   --v12-ctrl-bottom: 3.1%;
+   --v12-icon: clamp(15px, 4.5cqh, 31px);
+ }
+ /* A single strip covers the original blank stage panel. Category, round and ten dots are siblings. */
+ body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child {
+   left:8.45%!important; width:83.1%!important; top:11.7%!important; height:5.25%!important;
+   min-height:0!important; max-width:none!important; box-sizing:border-box!important;
+   display:grid!important; grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr)!important;
+   align-items:center!important; gap:clamp(5px,1.1cqw,15px)!important;
+   padding:0 2.2cqw!important; margin:0!important; border:1px solid #55c7f6!important;
+   border-radius:999px!important; background:linear-gradient(180deg,#164c8c,#092d68)!important;
+   box-shadow:0 1px 2px #001b4b!important; overflow:hidden!important;
+ }
+ body:not(.kidsTheme) #game .gamehead #category,body:not(.kidsTheme) #arena .gamehead #arenaCategory {
+   position:static!important; inset:auto!important; transform:none!important; width:auto!important; max-width:none!important;
+   height:auto!important; min-height:0!important; display:block!important; margin:0!important;padding:0!important;
+   background:none!important; border:none!important; border-radius:0!important; box-shadow:none!important;
+   color:#c6e8ff!important; font-size:clamp(10px,2.85cqh,20px)!important; font-weight:750!important;
+   line-height:1.1!important; text-align:left!important; white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child .eyebrow {
+   grid-column:2!important; margin:0!important; padding:0!important; font-size:clamp(10px,2.85cqh,20px)!important;
+   line-height:1.1!important; white-space:nowrap!important; text-align:center!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) :is(#progress,#arenaProgress) {
+   grid-column:3!important; justify-self:end!important; display:flex!important; flex:none!important;
+   gap:clamp(2px,.55cqh,5px)!important; max-width:100%!important; width:auto!important;height:auto!important;align-items:center!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) :is(#progress,#arenaProgress) i {
+   flex:0 0 auto!important; width:clamp(5px,1.95cqh,13px)!important;height:clamp(5px,1.95cqh,13px)!important;
+   aspect-ratio:1!important; border-radius:50%!important;box-sizing:border-box!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) .gamehead :is(.stageTrack,#arenaStatus){display:none!important;}
+ /* Keep visual money count in a true 5-by-2 grid. No negative margins, no pill over another pill. */
+ body:not(.kidsTheme) :is(#game,#arena) .show-bank {
+   left:28.5%!important;width:43%!important;top:62.4%!important;height:13.5%!important;
+   display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+   align-items:center!important;justify-items:center!important;align-content:stretch!important;justify-content:stretch!important;
+   padding:0 .8cqw!important;gap:1px .35cqw!important;overflow:visible!important;
+   border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+   box-sizing:border-box!important;filter:none!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) .show-bank i {
+   display:block!important; width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;
+   margin:0!important;transform:none!important;aspect-ratio:auto!important;box-sizing:border-box!important;
+   background:url('cash10.webp') center/contain no-repeat!important;filter:drop-shadow(0 2px 2px #05234c99)!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) .show-bank i[hidden]{display:none!important;}
+ body:not(.kidsTheme) :is(#game,#arena) .show-bank:not(:has(i:not([hidden]))),body:not(.kidsTheme) #game:has(#result:not([hidden])) .show-bank{background:transparent!important;box-shadow:none!important;border:0!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){
+   left:32%!important;width:36%!important;top:77%!important;height:6.0%!important;gap:.55cqw!important;
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;
+ }
+ body:not(.kidsTheme) :is(#chips,#arenaChips) button{width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;line-height:1!important;font-size:clamp(11px,2.95cqh,21px)!important;border-radius:clamp(6px,2cqh,13px)!important;box-shadow:0 1px 0 #ac750d,inset 0 1px 0 #fff!important;}
+ body:not(.kidsTheme) :is(#chips,#arenaChips) button.active{box-shadow:0 1px 0 #98620a,0 0 0 1px #82eaff,0 0 7px #64dbff!important;}
+ /* Original stage has a single blue footer; remove the duplicated inset panel. */
+ body:not(.kidsTheme) :is(#actions,#arenaControls)::before{content:none!important;display:none!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck {
+   left:26.4%!important;width:31.8%!important;top:auto!important;bottom:var(--v12-ctrl-bottom)!important;
+   height:var(--v12-control-h)!important;min-height:0!important;display:grid!important;
+   grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.5cqw!important;align-items:stretch!important;
+   margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;
+ }
+ body:not(.kidsTheme) #arenaControls>.helpDeck{grid-template-columns:repeat(3,minmax(0,1fr))!important;left:32%!important;width:24%!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile {
+   width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:100%!important;
+   display:grid!important;place-items:center!important;grid-template:1fr/1fr!important; padding:0!important;
+   border-radius:clamp(5px,1.55cqh,11px)!important;border:1px solid #ffe097!important;
+   box-shadow:0 1px 0 #9a6618,inset 0 1px 0 #afe6ff8c!important;overflow:hidden!important;
+   background:linear-gradient(#1776d2,#08418c)!important;
+ }
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile:disabled{opacity:.52!important;filter:saturate(.55)!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile :is(.helpIcon,.helpName){font-size:clamp(10px,2.85cqh,19px)!important;gap:1px!important;line-height:1!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile svg,body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools svg{width:var(--v12-icon)!important;height:var(--v12-icon)!important;flex:none!important;aspect-ratio:1!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small {
+   top:1px!important;right:1px!important;bottom:auto!important;min-width:0!important;width:auto!important;height:auto!important;
+   padding:1px 2px!important;line-height:1!important;font-size:clamp(7px,1.8cqh,11px)!important;
+   border:0!important;box-shadow:none!important;border-radius:4px!important;
+ }
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools{
+   left:58.8%!important;width:6.0%!important;right:auto!important;top:auto!important;bottom:var(--v12-ctrl-bottom)!important;
+   height:var(--v12-control-h)!important;margin:0!important;padding:0!important;
+ }
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools :is(#undo,#arenaUndo){width:100%!important;height:100%!important;min-height:0!important;border-radius:clamp(5px,1.55cqh,11px)!important;border-width:1px!important;box-shadow:0 1px 0 #9a6618!important;}
+ body:not(.kidsTheme) #game #confirm,body:not(.kidsTheme) #arena #arenaConfirm {
+   inset:auto auto var(--v12-ctrl-bottom) 65.4%!important;width:8.2%!important;height:var(--v12-control-h)!important;
+   min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:1px solid #ffedaf!important;
+   border-radius:clamp(5px,1.55cqh,11px)!important;box-shadow:0 1px 0 #b47819!important;
+ }
+ body:not(.kidsTheme) :is(#confirm,#arenaConfirm) svg{width:clamp(18px,5.4cqh,34px)!important;height:clamp(18px,5.4cqh,34px)!important;}
+ /* Keep the kids mode category in a normal, readable status row too. */
+ .kidsTheme :is(#game,#arena) .gamehead>div:first-child>.tag{position:static!important;display:block!important;transform:none!important;max-width:100%!important;}
+ body:not(.kidsTheme) :is(#game,#arena) .gamehead>.timer{font-variant-numeric:tabular-nums!important;}
+}
+@media (orientation:landscape), (orientation:portrait){
+ body:not(.kidsTheme) #game #round,body:not(.kidsTheme) #arena #arenaRound {font-size:clamp(10px,2.85cqh,20px)!important;line-height:1.1!important;letter-spacing:0!important;}
+ /* Integrate cash and denominations into one shallow tray, covering the old smaller ring. */
+ body:not(.kidsTheme) :is(#game,#arena) .moneybar::before {
+   content:''!important;display:block!important;position:absolute!important;left:24.1%!important;top:62.0%!important;width:51.8%!important;height:21.6%!important;
+   box-sizing:border-box!important;border:2px solid #ffde79!important;border-radius:clamp(13px,4.5cqh,30px)!important;
+   background:radial-gradient(ellipse at 50% 0,#176aba,#093b80 64%,#062559)!important;
+   box-shadow:0 2px 0 #af721c,0 0 7px #ffbd3f85,inset 0 1px 2px #9edaff90!important;
+   pointer-events:none!important;transform:none!important;z-index:0!important;opacity:1!important;
+ }
+ body:not(.kidsTheme) :is(#game,#arena) .show-bank {top:62.9%!important;height:12.9%!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips) {top:76.5%!important;height:6.0%!important;}
+ /* The count badges live inside each button and do not collide with neighboring tiles. */
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile :is(.helpName,.helpIcon){transform:translateY(1px)!important;}
+ body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small{background:#c83459!important;color:#fff!important;}
+}
+@media (orientation:landscape), (orientation:portrait){
+ body:not(.kidsTheme) :is(#game,#arena):not(.topic-pending) :is(#progress,#arenaProgress) :is(i:first-child:not(.done),i.done+i:not(.done)){background:#ffdb65!important;border-color:#fff2b9!important;box-shadow:0 0 4px #ffdb68!important;}
+}

@@ -1,0 +1,81 @@
+/* Final compact console: preserve the v9/v10 stage, make every control predictable. */
+@media (orientation:landscape), (orientation:portrait){
+body:not(.kidsTheme) :is(#actions,#arenaControls)::before{left:26%!important;width:48%!important;height:9.2%!important;bottom:2.4%!important;border-radius:999px!important;background:linear-gradient(180deg,#0b51a5e8,#06285fe8)!important;box-shadow:inset 0 1px 0 #b3ebff6b,0 2px 5px #001b5499!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){left:33%!important;width:34%!important;top:73.4%!important;height:7.6%!important;gap:clamp(4px,.7cqw,9px)!important;}
+body:not(.kidsTheme) :is(#chips,#arenaChips) button{border-width:1.5px!important;font-size:clamp(11px,3.15cqh,22px)!important;box-shadow:0 2px 0 #ae740c,inset 0 1px 1px #fff!important;line-height:1!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck{left:27.3%!important;width:30%!important;height:8.1%!important;bottom:3%!important;gap:clamp(4px,.65cqw,8px)!important;justify-content:center!important;align-items:stretch!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile{flex:1 1 0!important;width:auto!important;max-width:6.3cqw!important;min-width:0!important;height:100%!important;min-height:0!important;display:grid!important;grid-template:1fr/1fr!important;place-items:center!important;border:1.5px solid #ffdf79!important;border-radius:clamp(7px,2.1cqh,14px)!important;box-shadow:0 2px 0 #af7813,inset 0 1px 1px #b5edff!important;overflow:visible!important;padding:0!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile:disabled{opacity:.65!important;filter:saturate(.65)!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile :is(.helpName,.helpIcon){display:flex!important;align-items:center!important;justify-content:center!important;gap:1px!important;width:100%!important;height:100%!important;grid-area:1/1!important;position:static!important;font-size:clamp(11px,3.1cqh,21px)!important;letter-spacing:0!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile:is(#swap,#retryPreview) .helpName{display:none!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile svg{width:clamp(16px,5.35cqh,34px)!important;height:clamp(16px,5.35cqh,34px)!important;flex:0 0 auto!important;stroke-width:2.2!important;overflow:visible!important;display:block!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small{position:absolute!important;bottom:-2px!important;right:-2px!important;min-width:0!important;max-width:none!important;width:auto!important;padding:1px 3px!important;font-size:clamp(8px,1.9cqh,12px)!important;line-height:1.05!important;border-radius:20px!important;box-shadow:0 1px 2px #001e57!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools{left:58.4%!important;width:5%!important;bottom:3%!important;height:8.1%!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools :is(#undo,#arenaUndo){border:1.5px solid #ffdf79!important;border-radius:clamp(7px,2.1cqh,14px)!important;min-height:0!important;padding:0!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools svg{width:clamp(16px,5.35cqh,34px)!important;height:clamp(16px,5.35cqh,34px)!important;display:block!important;stroke-width:2.2!important;}
+body:not(.kidsTheme) #game #confirm,body:not(.kidsTheme) #arena #arenaConfirm{inset:88.9% auto auto 64.5%!important;width:8.1%!important;height:8.1%!important;min-height:0!important;padding:0!important;border-radius:clamp(7px,2.1cqh,14px)!important;display:grid!important;place-items:center!important;}
+body:not(.kidsTheme) :is(#confirm,#arenaConfirm) svg{width:clamp(20px,6.2cqh,40px)!important;height:clamp(20px,6.2cqh,40px)!important;display:block!important;stroke-width:3!important;}
+body:not(.kidsTheme) :is(#game,#arena) .show-bank{top:59.1%!important;height:13.8%!important;}
+body:not(.kidsTheme) #game #result:not([hidden]){bottom:2.9%!important;height:8.4%!important;}
+body:not(.kidsTheme) #game #result #next{width:clamp(60px,13cqw,155px)!important;}
+body:not(.kidsTheme) #game #result #next::after{font-size:clamp(20px,5.7cqh,36px)!important;}
+/* Photo-styled illustrated audience from approved art, softly integrated rather than SVG dolls. */
+:is(#game,#arena) .v10-audience{top:33%!important;width:15%!important;height:22%!important;overflow:visible!important;filter:none!important;}
+:is(#game,#arena) .v10-audience.left{left:0!important;}
+:is(#game,#arena) .v10-audience.right{right:0!important;}
+.v101-audience-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;mask-image:radial-gradient(ellipse at 50% 61%,#000 52%,#000b 69%,transparent 91%);-webkit-mask-image:radial-gradient(ellipse at 50% 61%,#000 52%,#000b 69%,transparent 91%);transform-origin:50% 90%;}
+.v101-audience-art.sad,.v101-audience-art.cheer{opacity:0;}
+.v93-sad .v101-audience-art.sad{opacity:1;animation:v101sigh 1.6s cubic-bezier(.2,.65,.25,1) both;}
+.v93-cheer .v101-audience-art.cheer{opacity:1;animation:v101joy 1.5s ease-out both;}
+:is(#game,#arena).v93-sad .v10-emotion::before{background:radial-gradient(ellipse at 50% 48%,transparent 28%,#130a2b55 72%,#180b2b99),radial-gradient(ellipse at 0% 40%,#ff335b50,transparent 42%),radial-gradient(ellipse at 100% 40%,#ff335b50,transparent 42%)!important;animation:v101lossLight 1.8s ease-out both;}
+body:not(.kidsTheme) :is(#game,#arena).v93-sad .show-hand.left{animation:v101slumpL 1.4s cubic-bezier(.2,.7,.2,1) both!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-sad .show-hand.right{animation:v101slumpR 1.4s cubic-bezier(.2,.7,.2,1) both!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-cheer .show-hand.left{animation:v101cheerL 1.25s ease-in-out both!important;}
+body:not(.kidsTheme) :is(#game,#arena).v93-cheer .show-hand.right{animation:v101cheerR 1.25s ease-in-out both!important;}
+:is(#game,#arena) .v93-reaction{display:none!important;}
+}
+@keyframes v101sigh{0%{opacity:0;transform:translateY(-4%) scale(1.025);filter:brightness(1.2)}25%{opacity:1;transform:translateY(0)}65%,100%{opacity:1;transform:translateY(7%) scale(.98);filter:brightness(.88)}}
+@keyframes v101joy{0%{opacity:0;transform:translateY(8%) scale(.96)}25%{opacity:1;transform:translateY(-4%) scale(1.02)}48%{transform:translateY(0)}65%{transform:translateY(-3%)}100%{opacity:1;transform:translateY(0)}}
+@keyframes v101lossLight{0%{opacity:0}25%{opacity:1}100%{opacity:.58}}
+@keyframes v101slumpL{0%{transform:translateY(0) rotate(0)}25%{transform:translate(1cqw,-1cqh) rotate(3deg)}80%,100%{transform:translate(-1cqw,3cqh) rotate(-8deg)}}
+@keyframes v101slumpR{0%{transform:translateY(0) rotate(0)}25%{transform:translate(-1cqw,-1cqh) rotate(-3deg)}80%,100%{transform:translate(1cqw,3cqh) rotate(8deg)}}
+@keyframes v101cheerL{0%,100%{transform:translate(0,0)}25%,65%{transform:translate(2cqw,-4cqh) rotate(8deg)}45%,85%{transform:translate(1cqw,-1cqh) rotate(2deg)}}
+@keyframes v101cheerR{0%,100%{transform:translate(0,0)}25%,65%{transform:translate(-2cqw,-4cqh) rotate(-8deg)}45%,85%{transform:translate(-1cqw,-1cqh) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.v101-audience-art,:is(#game,#arena) .show-hand,:is(#game,#arena) .v10-emotion::before{animation:none!important;transition:none!important;}}
+/* Keep audience away from answers and leave center of stage readable. */
+@media (orientation:landscape), (orientation:portrait){
+:is(#game,#arena) .v10-audience{top:64%!important;height:15%!important;width:15%!important;}
+:is(#game,#arena) .v10-audience.left{left:3%!important;}
+:is(#game,#arena) .v10-audience.right{right:3%!important;}
+body:not(.kidsTheme) #game:has(#result:not([hidden])) .show-bank{opacity:1!important;background:radial-gradient(ellipse at 50% 0,#2578c7,#073b8c 65%,#06275e)!important;box-shadow:inset 0 2px 8px #031f55!important;border:1px solid #ffd868!important;}
+}
+
+@media (orientation:landscape), (orientation:portrait){body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small{top:-5px!important;bottom:auto!important;right:-3px!important;} body:not(.kidsTheme) #game #result #next{padding:0!important;line-height:1!important;} }
+
+/* v10.2: slim controls; no animated spectators or audience audio. */
+.v10-audience,.v101-audience-art,.v93-crowd{display:none!important;animation:none!important;background:none!important;}
+@media (orientation:landscape), (orientation:portrait){
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child{top:1.6%!important;height:8.0%!important;border-width:1.5px!important;box-shadow:0 0 0 2px #dc8b12,0 0 0 3px #ffbf35,0 0 10px #ffc647aa,inset 0 0 7px #1a9dff!important;}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child .coin10{width:6.6cqh!important;height:6.6cqh!important;}
+body:not(.kidsTheme) :is(#game,#arena) .moneybar>div:first-child strong{font-size:clamp(16px,5.25cqh,42px)!important;line-height:1!important;}
+body:not(.kidsTheme) :is(#game,#arena) :is(#timer,#arenaTimer){top:1.8%!important;height:7.2%!important;min-height:0!important;padding:0!important;}
+body:not(.kidsTheme) :is(#game,#arena) :is(#timer,#arenaTimer) span{font-size:clamp(14px,4.6cqh,35px)!important;line-height:1!important;}
+body:not(.kidsTheme) :is(#game,#arena) .v93-xp{top:1.8%!important;height:7.2%!important;min-height:0!important;font-size:clamp(10px,2.7cqh,20px)!important;}
+body:not(.kidsTheme) :is(#game,#arena) .studio-top-controls .studio-exit{top:1.8%!important;height:7.2%!important;min-height:0!important;padding:0!important;}
+body:not(.kidsTheme) :is(#game,#arena) .gamehead>div:first-child{top:11.0%!important;height:4.2%!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)::before{height:7.9%!important;bottom:2.3%!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls) :is(#chips,#arenaChips){top:74.6%!important;height:6.4%!important;}
+body:not(.kidsTheme) :is(#chips,#arenaChips) button{font-size:clamp(10px,2.85cqh,20px)!important;line-height:1!important;padding:0!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck,body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools{height:6.8%!important;bottom:2.9%!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile :is(.helpName,.helpIcon){font-size:clamp(10px,2.75cqh,19px)!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile svg,body:not(.kidsTheme) :is(#actions,#arenaControls)>.tools svg{width:clamp(14px,4.8cqh,29px)!important;height:clamp(14px,4.8cqh,29px)!important;}
+body:not(.kidsTheme) :is(#actions,#arenaControls)>.helpDeck .helpTile small{top:-4px!important;right:-2px!important;font-size:clamp(8px,1.8cqh,11px)!important;}
+body:not(.kidsTheme) #game #confirm,body:not(.kidsTheme) #arena #arenaConfirm{top:90.3%!important;height:6.8%!important;min-height:0!important;}
+body:not(.kidsTheme) :is(#confirm,#arenaConfirm) svg{width:clamp(17px,5.2cqh,34px)!important;height:clamp(17px,5.2cqh,34px)!important;}
+body:not(.kidsTheme) #game #result:not([hidden]){height:7.0%!important;bottom:2.8%!important;}
+body:not(.kidsTheme) #game #result #next::after{font-size:clamp(17px,4.8cqh,32px)!important;}
+/* Extra room above the chips for the actual cash stacks. */
+body:not(.kidsTheme) :is(#game,#arena) .show-bank{height:15.0%!important;top:59.1%!important;}
+/* Keep icon proportions even with native button defaults. */
+body:not(.kidsTheme) :is(#actions,#arenaControls) button svg{flex-shrink:0!important;aspect-ratio:1!important;}
+}
